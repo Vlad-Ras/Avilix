@@ -1,26 +1,48 @@
 import { useState } from 'react'
-import { ArrowDownToLine } from 'lucide-react'
+import { consultation } from '../catalog.json'
+import { Send } from 'lucide-react'
 
 export default function Brief({ services, choice, setChoice }) {
-  const [today] = useState(() => new Date().toLocaleDateString('sv-SE'))
-  const [saved, setSaved] = useState(false)
-  function download(event) {
+  const [today] = useState(() =>
+    new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Moscow' }),
+  )
+  const [message, setMessage] = useState('')
+  const [pending, setPending] = useState(false)
+  async function submit(event) {
     event.preventDefault()
-    const fields = new FormData(event.currentTarget)
-    const content = Array.from(
-      fields,
-      ([key, value]) => key + ': ' + value,
-    ).join('\n')
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(
-      new Blob(['Avilix — заявка\n' + content], {
-        type: 'text/plain;charset=utf-8',
-      }),
-    )
-    link.download = 'Avilix-заявка.txt'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-    setSaved(true)
+    const form = event.currentTarget
+    const body = new FormData(form)
+    setPending(true)
+    setMessage('')
+    try {
+      const session = await fetch('/api/session/?history=0').then((r) =>
+        r.json(),
+      )
+      const response = await fetch('/api/requests/', {
+        method: 'POST',
+        body,
+        headers: { 'X-CSRFToken': session.csrf },
+      })
+      const data = await response.json()
+      if (data.errors) {
+        setMessage(Object.values(data.errors).flat().join(' '))
+        return
+      }
+      if (!response.ok || !data.id) throw new Error('Invalid response')
+      form.reset()
+      setChoice(consultation)
+      setMessage(
+        'Заявка №' +
+          data.id +
+          ' получена. Свяжемся с вами для уточнения деталей.',
+      )
+    } catch {
+      setMessage(
+        'Не удалось отправить заявку. Данные остались в форме. Попробуйте ещё раз.',
+      )
+    } finally {
+      setPending(false)
+    }
   }
   return (
     <section id="contact" className="split">
@@ -35,15 +57,16 @@ export default function Brief({ services, choice, setChoice }) {
           принимать заявки на ремонт».
         </p>
       </div>
-      <form onSubmit={download} onChange={() => setSaved(false)}>
+      <form onSubmit={submit} onChange={() => setMessage('')}>
         <label className="wide">
           Услуга или пакет
           <select
-            name="Услуга"
+            name="service"
+            disabled={pending}
             value={choice}
             onChange={(e) => setChoice(e.target.value)}
           >
-            {['Нужна консультация', ...services].map((s) => (
+            {[consultation, ...services].map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
@@ -51,7 +74,9 @@ export default function Brief({ services, choice, setChoice }) {
         <label className="wide">
           ФИО
           <input
-            name="ФИО"
+            maxLength={150}
+            name="name"
+            disabled={pending}
             autoComplete="name"
             required
             pattern={'.*\\S.*'}
@@ -62,7 +87,8 @@ export default function Brief({ services, choice, setChoice }) {
           Телефон
           <input
             type="tel"
-            name="Телефон"
+            name="phone"
+            disabled={pending}
             autoComplete="tel"
             required
             pattern={'(?=(?:.*[0-9]){7})[+0-9 \\(\\)\\-]{7,24}'}
@@ -73,7 +99,8 @@ export default function Brief({ services, choice, setChoice }) {
           Электронная почта
           <input
             type="email"
-            name="Почта"
+            name="email"
+            disabled={pending}
             autoComplete="email"
             required
             placeholder="name@example.com"
@@ -81,23 +108,29 @@ export default function Brief({ services, choice, setChoice }) {
         </label>
         <label className="wide">
           Желаемая дата начала
-          <input type="date" name="Дата" required min={today} />
+          <input
+            type="date"
+            name="date"
+            disabled={pending}
+            required
+            min={today}
+          />
         </label>
         <label className="wide">
           Комментарий (необязательно)
           <textarea
             rows="3"
-            name="Комментарий"
+            maxLength={3000}
+            name="comment"
+            disabled={pending}
             placeholder="Что хотите сделать?"
           />
         </label>
         <small className="wide" role="status">
-          {saved
-            ? 'Черновик подготовлен. Данные не отправлялись.'
-            : 'Пока можно только скачать черновик. Отправка в студию ещё не подключена.'}
+          {message}
         </small>
-        <button className="primary wide">
-          Скачать черновик <ArrowDownToLine size={18} />
+        <button disabled={pending} className="primary wide">
+          {pending ? 'Отправляем…' : 'Отправить заявку'} <Send size={18} />
         </button>
       </form>
     </section>

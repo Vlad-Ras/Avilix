@@ -1,79 +1,28 @@
 import { useState } from 'react'
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ArrowLeft,
-  ArrowRight,
-  Menu,
-  X,
-  Monitor,
-  Database,
-  CodeXml,
-  Plus,
-  Minus,
-} from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import '@fontsource-variable/unbounded'
 import '@fontsource-variable/golos-text'
 import Artwork from './components/Artwork'
 import Brief from './components/Brief'
+import catalogData from './catalog.json'
+import Services from './components/Services'
+import Slides from './components/Slides'
+import Account from './components/Account'
 import './App.css'
+
+const { services, packs, projects, consultation } = catalogData
+const options = [...services, ...packs].map((item) => item.name)
 
 const nav = {
   projects: 'Проекты',
   services: 'Услуги',
   packages: 'Пакеты',
   about: 'О студии',
-  contact: 'Контакты',
+  contacts: 'Контакты',
 }
-const services = [
-  {
-    name: 'Разработка сайтов',
-    price: 'от 15 000 ₽',
-    icon: Monitor,
-    text: 'Проектируем структуру, рисуем макет и собираем адаптивный сайт. Вы получаете готовые страницы и формы для приёма заявок.',
-  },
-  {
-    name: 'Разработка ПО',
-    price: '25 000 ₽',
-    icon: CodeXml,
-    text: 'Переносим ручные операции в программу. Например, объединяем заказы, статусы и отчёты в одном окне. Передаём исходный код и инструкцию.',
-  },
-  {
-    name: 'Базы данных',
-    price: '30 000 ₽',
-    icon: Database,
-    text: 'Связываем клиентов, товары и заказы, чтобы не вводить одни и те же данные дважды. Передаём схему, описание таблиц и помогаем с запуском.',
-  },
-]
-const projects = [
-  {
-    name: 'NO LIMIT',
-    image: 'no-limit',
-    type: 'Видеохостинг',
-    text: 'Площадка для райдеров. Здесь можно будет публиковать видео тренировок, смотреть соревнования и обсуждать технику трюков с другими спортсменами.',
-  },
-  {
-    name: 'NORTH',
-    image: 'north',
-    type: 'Интернет-магазин',
-    text: 'Магазин снаряжения для походов. Сравнить вес и вместимость палаток, собрать корзину и оформить заказ можно будет прямо с телефона.',
-  },
-]
-const packs = [
-  {
-    name: 'Первый сайт',
-    price: 'от 15 000 ₽',
-    text: 'Одна страница с описанием компании, услугами, контактами и формой заявки.',
-  },
-  {
-    name: 'Учёт заказов',
-    price: 'от 55 000 ₽',
-    text: 'Программа для сотрудников и база данных. В каждой карточке клиента собраны его заказы, суммы и статусы.',
-  },
-]
 function Brand() {
   return (
-    <a className="brand" href="#top">
+    <a className="brand" href="/">
       <img src="/avilix.webp" alt="" />
       AVILIX
     </a>
@@ -81,11 +30,58 @@ function Brand() {
 }
 function Links({ close }) {
   return Object.entries(nav).map(([id, name]) => (
-    <a key={id} href={'#' + id} onClick={close}>
+    <a
+      key={id}
+      href={'/' + id}
+      aria-current={route === id ? 'page' : undefined}
+      onClick={close}
+    >
       {name}
     </a>
   ))
 }
+const route = location.pathname.slice(1)
+const home = !route
+const title = route === 'request' ? 'Заказать проект' : nav[route]
+if (title) document.title = title + ' — Avilix'
+
+function Contacts() {
+  const url = encodeURIComponent(location.origin + '/')
+  return (
+    <div className="reach">
+      <small>Учебные контакты</small>
+      <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+      <a href="mailto:hello@avilix.example">hello@avilix.example</a>
+      <span>Поделиться</span>
+      <a
+        href={'https://vk.com/share.php?url=' + url}
+        target="_blank"
+        rel="noreferrer"
+      >
+        ВКонтакте
+      </a>
+      <a
+        href={'https://t.me/share/url?url=' + url}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Telegram
+      </a>
+    </div>
+  )
+}
+
+function Details() {
+  return (
+    <div className="details">
+      <small>
+        Учебные реквизиты · ООО «Авиликс» · ИНН 0000000000 · ОГРН 0000000000000
+      </small>
+      <small>Условный адрес · Петрозаводск, ул. Проектная, д. 1</small>
+    </div>
+  )
+}
+
 function Header() {
   const [open, setOpen] = useState(false)
   return (
@@ -94,11 +90,13 @@ function Header() {
         if (e.key === 'Escape') setOpen(false)
       }}
     >
+      <Contacts />
       <Brand />
       <nav className={open ? 'open' : ''}>
         <Links close={() => setOpen(false)} />
+        <Account />
       </nav>
-      <a className="outline" href="#contact" onClick={() => setOpen(false)}>
+      <a className="outline" href="/request" onClick={() => setOpen(false)}>
         Оставить заявку <ArrowUpRight size={17} />
       </a>
       <button
@@ -112,135 +110,136 @@ function Header() {
     </header>
   )
 }
-function Slides({ items, project = false, choose }) {
-  const [index, setIndex] = useState(0)
-  const item = items[index]
-  const move = (step) => setIndex((index + step + items.length) % items.length)
-  return (
-    <div className={'slider ' + (project ? 'project' : 'pack')}>
-      <div key={item.name} className="slide" aria-live="polite">
-        {project && (
-          <img
-            className="poster"
-            src={'/' + item.image + '.webp'}
-            alt={'Логотип ' + item.name}
-          />
-        )}
-        <div className="copy">
-          {project && <small>{item.type} · В разработке</small>}
-          <h3>{item.name}</h3>
-          <p>{item.text}</p>
-          {!project && (
-            <>
-              <strong>{item.price}</strong>
-              <a href="#contact" onClick={() => choose(item.name)}>
-                Выбрать пакет <ArrowDownRight size={18} />
-              </a>
-            </>
-          )}
-        </div>
-      </div>
-      <div className="controls">
-        <button aria-label="Назад" onClick={() => move(-1)}>
-          <ArrowLeft />
-        </button>
-        <span>
-          {index + 1} / {items.length}
-        </span>
-        <button aria-label="Вперёд" onClick={() => move(1)}>
-          <ArrowRight />
-        </button>
-      </div>
-    </div>
-  )
-}
 function App() {
-  const [detail, setDetail] = useState(null)
-  const [choice, choose] = useState('Нужна консультация')
+  const catalog = route === 'services'
+  const requested = new URLSearchParams(location.search).get('service')
+  const [choice, choose] = useState(
+    options.includes(requested) ? requested : consultation,
+  )
   return (
     <div className="wrap" id="top">
       <Header />
       <main>
-        <section className="hero">
-          <div className="intro">
-            <div className="eyebrow">Студия разработки</div>
-            <h1>
-              Сайты и сервисы
-              <br />
-              <span>для бизнеса</span>
-            </h1>
-            <p>
-              Создаём сайты, веб-приложения и системы учёта для предпринимателей
-              и небольших компаний.
-            </p>
-            <div className="actions">
-              <a className="primary" href="#contact">
-                Обсудить проект <ArrowUpRight size={20} />
-              </a>
-              <a href="#projects">
-                Наши работы <ArrowDownRight size={19} />
-              </a>
-            </div>
+        {!home && (
+          <div className="page-title">
+            <a href="/">← Главная</a>
+            <h1>{title}</h1>
           </div>
-          <Artwork />
-        </section>
-        <section id="projects">
-          <h2>Наши проекты</h2>
-          <Slides items={projects} project />
-        </section>
-        <section id="services">
-          <h2>Услуги</h2>
-          {services.map(({ name, icon: Icon, price, text }) => (
-            <div key={name} className="service">
-              <button
-                aria-expanded={detail === name}
-                onClick={() => setDetail(detail === name ? null : name)}
-              >
-                <Icon />
-                <b>{name}</b>
-                <strong>{price}</strong>
-                {detail === name ? <Minus /> : <Plus />}
-              </button>
-              {detail === name && (
-                <div className="desc">
-                  <p>{text}</p>
-                  <a href="#contact" onClick={() => choose(name)}>
-                    Обсудить услугу <ArrowDownRight size={17} />
-                  </a>
-                </div>
-              )}
+        )}
+        {home && (
+          <section className="hero">
+            <div className="intro">
+              <div className="eyebrow">Студия разработки</div>
+              <h1>
+                Сайты и сервисы
+                <br />
+                <span>для бизнеса</span>
+              </h1>
+              <p>
+                Создаём сайты, веб-приложения и системы учёта для
+                предпринимателей и небольших компаний.
+              </p>
+              <div className="actions">
+                <a className="primary" href="#contact">
+                  Обсудить проект <ArrowUpRight size={20} />
+                </a>
+                <a href="#projects">
+                  Наши работы <ArrowDownRight size={19} />
+                </a>
+              </div>
             </div>
+            <Artwork />
+          </section>
+        )}
+        {home && (
+          <section id="projects">
+            <h2>Наши проекты</h2>
+            <Slides items={projects} project />
+          </section>
+        )}
+        {route === 'projects' &&
+          projects.map((item) => (
+            <section className="split case" id={item.image} key={item.image}>
+              <img src={item.photo} alt={item.alt} />
+              <div>
+                <img className="mark" src={'/' + item.image + '.webp'} alt="" />
+                <small>{item.type} · В разработке</small>
+                <h2>{item.name}</h2>
+                <p>{item.text}</p>
+                <a className="outline" href="/request">
+                  Обсудить похожий проект
+                </a>
+              </div>
+            </section>
           ))}
-        </section>
-        <section id="packages">
-          <h2>Пакеты</h2>
-          <Slides items={packs} choose={choose} />
-        </section>
-        <section className="split" id="about">
-          <h2>О студии</h2>
-          <div>
-            <h3>Разработка с оплатой за проект</h3>
-            <p>
-              Avilix — небольшая студия. Мы помогаем запустить первый сайт,
-              начать принимать заказы онлайн или заменить несколько таблиц одной
-              системой учёта.
-            </p>
-            <p>
-              До начала работы согласуем состав первой версии, стоимость и
-              критерии приёмки. Нанимать разработчика в штат ради одной задачи
-              не придётся.
-            </p>
+        {(home || catalog) && <Services catalog={catalog} choose={choose} />}
+        {(home || route === 'packages') && (
+          <section id="packages">
+            {home && <h2>Пакеты</h2>}
+            <Slides items={packs} choose={home ? choose : undefined} />
+          </section>
+        )}
+        {(home || route === 'about') && (
+          <section className="split" id="about">
+            <div>
+              {home && <h2>О студии</h2>}
+              <img
+                src="/assets/studio.jpg"
+                alt="Команда за обсуждением макетов"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <h3>Разработка с оплатой за проект</h3>
+              <p>
+                Avilix — небольшая студия. Мы помогаем запустить первый сайт,
+                начать принимать заказы онлайн или заменить несколько таблиц
+                одной системой учёта.
+              </p>
+              <p>
+                До начала работы согласуем состав первой версии, стоимость и
+                критерии приёмки. Нанимать разработчика в штат ради одной задачи
+                не придётся.
+              </p>
+            </div>
+          </section>
+        )}
+        {home && (
+          <div className="quick">
+            <a href="/about">О студии</a>
+            <a href="/services">Наши услуги</a>
+            <a href="/contacts">Контакты</a>
           </div>
-        </section>
-        <Brief
-          services={[...services, ...packs].map((s) => s.name)}
-          choice={choice}
-          setChoice={choose}
-        />
+        )}
+        {route === 'contacts' && (
+          <section className="split address">
+            <div>
+              <h2>Avilix</h2>
+              <p>
+                Разрабатываем сайты и программы для малого бизнеса в
+                Петрозаводске.
+              </p>
+            </div>
+            <div>
+              <p>Это учебный сайт. Адрес, телефон и реквизиты вымышлены.</p>
+              <Contacts />
+              <Details />
+              <a className="primary" href="/request">
+                Оставить заявку
+              </a>
+            </div>
+          </section>
+        )}
+        {(home || route === 'request') && (
+          <Brief services={options} choice={choice} setChoice={choose} />
+        )}
       </main>
       <footer>
         <Brand />
         <Links />
+        <a href="/request">Заказать проект</a>
+        <Contacts />
+        <Details />
       </footer>
     </div>
   )

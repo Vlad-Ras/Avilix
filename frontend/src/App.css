@@ -62,11 +62,9 @@ button:hover,
 h1 span,
 h2 span,
 .desc a,
-.copy a,
-.service svg:first-child {
+.copy a {
   color: var(--accent);
 }
-header,
 footer,
 nav,
 .actions,
@@ -82,7 +80,6 @@ footer {
   z-index: 2;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
-  height: 94px;
 }
 .brand {
   font: 750 24px var(--display);
@@ -231,7 +228,7 @@ h3 {
 .copy {
   grid-column: 2;
   padding: clamp(30px, 4vw, 70px) 9% 115px;
-  min-height: 380px;
+  min-height: 440px;
 }
 small,
 .controls span {
@@ -257,14 +254,12 @@ small,
 .service {
   border-top: 1px solid var(--border);
 }
-.service:last-child {
-  border-bottom: 1px solid var(--border);
-}
 .service button {
   width: 100%;
   padding: 28px 0;
   display: grid;
-  grid-template-columns: 40px 1fr auto 40px;
+  grid-template-columns: 17% 1fr auto 150px;
+  align-items: center;
   gap: 20px;
   text-align: left;
 }
@@ -276,11 +271,8 @@ strong {
   font-size: 18px;
   font-weight: 500;
 }
-.service svg:last-child {
-  justify-self: end;
-}
 .desc {
-  padding: 0 0 30px 60px;
+  padding: 0 0 30px calc(17% + 20px);
 }
 .desc a,
 .copy a {
@@ -290,7 +282,7 @@ strong {
   display: block;
 }
 .pack .copy {
-  min-height: 0;
+  min-height: 310px;
   padding: 40px 5%;
 }
 .pack .controls {
@@ -380,10 +372,6 @@ footer .brand {
     border-radius: 12px;
     gap: 22px;
   }
-  header {
-    height: 80px;
-    gap: 14px;
-  }
   .outline {
     margin-left: auto;
   }
@@ -406,8 +394,11 @@ footer .brand {
   .primary {
     padding: 0 16px;
   }
+  .pack .copy {
+    min-height: 325px;
+  }
   .copy {
-    min-height: 350px;
+    min-height: 490px;
   }
 }
 @media (max-width: 740px) {
@@ -420,10 +411,6 @@ footer .brand {
   }
   .brand img {
     width: 35px;
-  }
-  header {
-    height: 72px;
-    gap: 6px;
   }
   .outline {
     font-size: 12px;
@@ -488,7 +475,7 @@ footer .brand {
   .copy,
   .pack .copy {
     padding: 24px 22px 94px;
-    min-height: 0;
+    min-height: 390px;
   }
   .controls,
   .pack .controls {
@@ -497,13 +484,7 @@ footer .brand {
     right: auto;
   }
   .service button {
-    grid-template-columns: 28px 1fr 24px;
-    gap: 10px;
     padding: 20px 0;
-  }
-  .service svg:last-child {
-    grid-column: 3;
-    grid-row: 1;
   }
   .service strong {
     grid-column: 2;
@@ -529,5 +510,220 @@ footer .brand {
   * {
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.profile {
+  position: relative;
+}
+.history {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: min(300px, 76vw);
+  padding: 18px;
+  max-height: 55vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: #071d13;
+  border: 1px solid var(--border);
+}
+.history p {
+  font-size: 15px;
+  margin: 12px 0;
+}
+.history button,
+.actions button:disabled {
+  color: var(--accent);
+}
+@media (max-width: 1000px) {
+  .history {
+    position: static;
+    width: 100%;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  padding-bottom: 20px;
+  gap: 20px;
+}
+nav {
+  justify-content: center;
+}
+[aria-current='page'],
+.quick a,
+.address .reach a {
+  color: var(--accent);
+}
+.reach,
+.details,
+.quick {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 14px;
+}
+.reach span {
+  margin-left: auto;
+  color: var(--muted);
+}
+header .reach,
+footer .reach {
+  grid-column: 1/-1;
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.details {
+  width: 100%;
+  justify-content: space-between;
+}
+.address .reach,
+.address .details {
+  display: grid;
+  justify-items: start;
+  margin-bottom: 32px;
+}
+.address .reach span {
+  margin: 15px 0 0;
+}
+.quick {
+  padding-bottom: 34px;
+  font-size: 17px;
+}
+.page-title {
+  padding-top: 40px;
+}
+.page-title a {
+  color: var(--muted);
+}
+#about img,
+.case > img {
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+.mark {
+  width: 80px;
+  display: block;
+  margin-bottom: 18px;
+}
+.case h2 {
+  margin: 12px 0 20px;
+}
+.controls .pause {
+  width: auto;
+  border: 0;
+}
+.service img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 10px;
+}
+#services select {
+  max-width: 380px;
+  margin-bottom: 25px;
+}
+@media (max-width: 1150px) {
+  header {
+    gap: 14px;
+  }
+  nav {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .service button {
+    grid-template-columns: 16% 1fr auto 110px;
+    gap: 12px;
+  }
+  .more {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .reach {
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+  .reach small {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1000px) {
+  header {
+    grid-template-columns: 1fr auto auto;
+  }
+  header .brand {
+    justify-self: start;
+  }
+  nav.open {
+    font-size: 16px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .service b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 740px) {
+  header {
+    gap: 12px 5px;
+    padding-bottom: 12px;
+  }
+  .reach {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .reach small {
+    flex-basis: 100%;
+  }
+  .reach span {
+    margin: 0;
+    flex-basis: 34%;
+  }
+  .reach a {
+    min-height: 28px;
+  }
+
+  .case > img,
+  #about img {
+    margin-bottom: 22px;
+  }
+  .service button {
+    grid-template-columns: 31% 1fr;
+    gap: 10px 16px;
+  }
+  .service img {
+    grid-row: 1/4;
+    height: 100%;
+    aspect-ratio: 1;
+  }
+  .more {
+    grid-column: 2;
+    justify-content: start;
+  }
+  .page-title h1 {
+    font-size: 7vw;
+  }
+  .quick {
+    gap: 16px;
+    font-size: 15px;
+  }
+  footer {
+    gap: 16px;
   }
 }
