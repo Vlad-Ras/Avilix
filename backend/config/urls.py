@@ -20,8 +20,5 @@ urlpatterns = [
         for page in ('about', 'projects', 'services', 'request', 'packages', 'contacts')
     ],
     path('assets/<str:path>', serve, {'document_root': views.DIST / 'assets'}),
-    *[
-        path(name, serve, {'path': name, 'document_root': views.DIST})
-        for name in ('avilix.webp', 'north.webp', 'no-limit.webp')
-    ],
+    path('avilix.webp', serve, {'path': 'avilix.webp', 'document_root': views.DIST}),
 ]

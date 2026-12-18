@@ -1,69 +1,6 @@
-* {
-  box-sizing: border-box;
-}
-:root {
-  --accent: #35f287;
-  --muted: #a5b9ae;
-  --border: #20372d;
-  --display: 'Unbounded Variable', sans-serif;
-  color: #f5faf7;
-  background: #000d08;
-  font:
-    16px 'Golos Text Variable',
-    sans-serif;
-  color-scheme: dark;
-  scroll-behavior: smooth;
-}
-body,
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-body {
-  background: radial-gradient(
-    ellipse 42% 520px at 76% 380px,
-    #08322080,
-    transparent
-  );
-}
 .wrap {
   width: min(88%, 1280px);
   margin: auto;
-}
-a,
-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: inherit;
-  text-decoration: none;
-  transition:
-    color 0.2s,
-    background 0.2s;
-}
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
-}
-button {
-  border: 0;
-  cursor: pointer;
-  background: none;
-  padding: 0;
-}
-a:hover,
-button:hover,
-h1 span,
-h2 span,
-.desc a,
-.copy a {
-  color: var(--accent);
 }
 footer,
 nav,
@@ -96,28 +33,6 @@ footer {
   font-size: 15px;
   color: #c5d5cd;
 }
-.outline,
-.primary {
-  font-weight: 550;
-  border-radius: 10px;
-  padding: 0 23px;
-  min-height: 54px;
-}
-.outline {
-  min-height: 44px;
-  font-size: 14px;
-  border: 1px solid #417459;
-  padding: 0 17px;
-}
-.primary,
-.outline:hover {
-  background: var(--accent);
-  color: #00180b;
-}
-.primary:hover {
-  color: #00180b;
-  background: #89ffbb;
-}
 .menu {
   display: none;
 }
@@ -149,15 +64,6 @@ section {
   height: 8px;
   background: var(--accent);
   box-shadow: 0 0 16px #35f28780;
-}
-h1,
-h2,
-h3,
-b {
-  font-family: var(--display);
-  letter-spacing: -0.045em;
-  line-height: 1.17;
-  font-weight: 600;
 }
 h1 {
   font-size: clamp(40px, 4.35vw, 64px);
@@ -305,38 +211,6 @@ strong {
 }
 .split p {
   margin-bottom: 20px;
-}
-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  min-width: 0;
-}
-label {
-  font-size: 14px;
-  min-width: 0;
-}
-input,
-select,
-textarea {
-  display: block;
-  border: 1px solid #355043;
-  border-radius: 9px;
-  padding: 14px;
-  background: #0b1c15;
-  margin-top: 9px;
-  width: 100%;
-  font-size: 16px;
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-textarea {
-  resize: vertical;
-}
-.wide {
-  grid-column: 1/-1;
 }
 footer {
   border-top: 1px solid var(--border);
