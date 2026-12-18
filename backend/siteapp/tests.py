@@ -7,13 +7,13 @@ from .models import Inquiry
 
 class InquiryTests(TestCase):
     def setUp(self):
-        self.data = dict(
-            service='Разработка ПО',
-            name='Антон',
-            email='client@example.org',
-            phone='+7 900 000 00 00',
-            date=localdate().isoformat(),
-        )
+        self.data = {
+            'service': 'Разработка ПО',
+            'name': 'Антон',
+            'email': 'client@example.org',
+            'phone': '+7 900 000 00 00',
+            'date': localdate().isoformat(),
+        }
 
     def test_guest(self):
         self.assertEqual(self.client.post('/api/requests/', self.data).status_code, 201)
@@ -23,6 +23,8 @@ class InquiryTests(TestCase):
     def test_invalid(self):
         for field, value in [
             ('phone', '0'),
+            ('phone', '123+456789'),
+            ('phone', '1234567890123456'),
             ('service', 'abc'),
             ('name', ' '),
             ('email', 'abc'),

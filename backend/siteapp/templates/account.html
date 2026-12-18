@@ -5,6 +5,6 @@
   {% csrf_token %}
   {{ form.as_p }}
   <button>{% if signup %}Создать аккаунт{% else %}Войти{% endif %}</button>
-  {% if signup %}<a href="/login/">Уже есть аккаунт</a>{% else %}<a href="/register/">Регистрация</a>{% endif %}
+  {% if signup %}<a href="/login/">Уже есть аккаунт? Войти</a>{% else %}<a href="/register/">Регистрация</a>{% endif %}
 </form>
 {% endblock %}

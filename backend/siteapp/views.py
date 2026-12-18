@@ -5,7 +5,7 @@ from django.conf import settings
 from django.http import FileResponse, JsonResponse
 from django.middleware.csrf import get_token
 from django.utils.timezone import localdate
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from .models import Inquiry
 
@@ -19,7 +19,7 @@ SERVICES.add(catalog['consultation'])
 class InquiryForm(forms.ModelForm):
     class Meta:
         model = Inquiry
-        fields = ['service', 'name', 'phone', 'email', 'date', 'comment']
+        fields = ('service', 'name', 'phone', 'email', 'date', 'comment')
 
     def clean_service(self):
         value = self.cleaned_data['service']
@@ -34,10 +34,12 @@ class InquiryForm(forms.ModelForm):
         return value
 
 
+@require_safe
 def index(request):
     return FileResponse((DIST / 'index.html').open('rb'), content_type='text/html')
 
 
+@require_safe
 def session(request):
     data = {'csrf': get_token(request), 'user': request.user.get_username()}
     if request.user.is_authenticated and request.GET.get('history') != '0':

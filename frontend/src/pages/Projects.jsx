@@ -6,7 +6,7 @@ export default function Projects() {
       <img src={item.photo} alt={item.alt} />
       <div>
         <img className="mark" src={item.logo} alt="" />
-        <small>{item.type} · В разработке</small>
+        <small>{item.type}</small>
         <h2>{item.name}</h2>
         <p>{item.text}</p>
         <a className="outline" href="/request">

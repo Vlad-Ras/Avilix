@@ -31,11 +31,7 @@ export default function Brief({ services, choice, setChoice }) {
       if (!response.ok || !data.id) throw new Error('Invalid response')
       form.reset()
       setChoice(consultation)
-      setMessage(
-        'Заявка №' +
-          data.id +
-          ' получена. Свяжемся с вами для уточнения деталей.',
-      )
+      setMessage('Заявка №' + data.id + ' принята.')
     } catch {
       setMessage(
         'Не удалось отправить заявку. Данные остались в форме. Попробуйте ещё раз.',
@@ -53,8 +49,8 @@ export default function Brief({ services, choice, setChoice }) {
           проект<span>?</span>
         </h2>
         <p>
-          Опишите задачу своими словами. Например, «Хочу показать прайс и
-          принимать заявки на ремонт».
+          В комментарии укажите, что нужно сделать. Например, разместить цены на
+          ремонт и добавить запись на удобное время.
         </p>
       </div>
       <form onSubmit={submit} onChange={() => setMessage('')}>
@@ -91,7 +87,8 @@ export default function Brief({ services, choice, setChoice }) {
             disabled={pending}
             autoComplete="tel"
             required
-            pattern={'(?=(?:.*[0-9]){7})[+0-9 \\(\\)\\-]{7,24}'}
+            maxLength={24}
+            title="От 7 до 15 цифр. Можно использовать пробелы, скобки и дефисы."
             placeholder="+7 900 000 00 00"
           />
         </label>

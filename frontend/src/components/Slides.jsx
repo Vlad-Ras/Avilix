@@ -35,7 +35,7 @@ export default function Slides({ items, project = false, choose }) {
       >
         {project && <img className="poster" src={item.photo} alt={item.alt} />}
         <div className="copy">
-          {project && <small>{item.type} · В разработке</small>}
+          {project && <small>{item.type}</small>}
           <h3>{item.name}</h3>
           <p>{item.text}</p>
           {project && (
@@ -61,7 +61,13 @@ export default function Slides({ items, project = false, choose }) {
         </div>
       </div>
       <div className="controls">
-        <button className="pause" onClick={() => setPaused(!paused)}>
+        <button
+          aria-label={
+            paused ? 'Включить смену слайдов' : 'Остановить смену слайдов'
+          }
+          className="pause"
+          onClick={() => setPaused(!paused)}
+        >
           {paused ? 'Авто' : 'Пауза'}
         </button>
         <button aria-label="Назад" onClick={() => move(-1)}>

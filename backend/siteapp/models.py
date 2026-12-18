@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.conf import settings
 from django.core.validators import RegexValidator
 from django.db import models
@@ -13,7 +15,10 @@ class Inquiry(models.Model):
         'Телефон',
         max_length=24,
         validators=[
-            RegexValidator(r'^(?=(?:[^0-9]*[0-9]){7})[+0-9 ()-]+$', 'Проверьте номер телефона.')
+            RegexValidator(
+                r'^\+?(?:[ ()-]*[0-9]){7,15}[ ()-]*\Z',
+                'Укажите телефон с кодом города или страны, от 7 до 15 цифр.',
+            )
         ],
     )
     email = models.EmailField('Почта')
@@ -30,7 +35,7 @@ class Inquiry(models.Model):
     class Meta:
         verbose_name = 'заявка'
         verbose_name_plural = 'заявки'
-        ordering = ['-created']
+        ordering: ClassVar = ['-created']
 
     def __str__(self):
         return f'№{self.pk} — {self.service}'
