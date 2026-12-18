@@ -1,22 +1,15 @@
 export function ContactInfo() {
-  const url = encodeURIComponent(location.origin + '/')
   return (
     <div className="reach">
       <small>Учебные контакты</small>
       <a href="tel:+70000000000">+7 (000) 000-00-00</a>
       <a href="mailto:hello@avilix.example">hello@avilix.example</a>
-      <span>Поделиться</span>
-      <a
-        href={'https://vk.com/share.php?url=' + url}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <span>Соцсети</span>
+      <a href={import.meta.env.VITE_VK_URL || '/contacts?channel=vk'}>
         ВКонтакте
       </a>
       <a
-        href={'https://t.me/share/url?url=' + url}
-        target="_blank"
-        rel="noreferrer"
+        href={import.meta.env.VITE_TELEGRAM_URL || '/contacts?channel=telegram'}
       >
         Telegram
       </a>
