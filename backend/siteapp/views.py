@@ -27,6 +27,14 @@ class InquiryForm(forms.ModelForm):
             raise forms.ValidationError('Выберите услугу из списка.')
         return value
 
+    def clean_name(self):
+        name = self.cleaned_data['name']
+        if not any(char.isalpha() for char in name):
+            raise forms.ValidationError('Укажите имя буквами.')
+        if len(name.splitlines()) > 1:
+            raise forms.ValidationError('Введите имя в одну строку.')
+        return name
+
     def clean_date(self):
         value = self.cleaned_data['date']
         if value < localdate():

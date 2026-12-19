@@ -55,3 +55,13 @@ class InquiryTests(TestCase):
         for path in ('/', '/about', '/projects', '/request', '/services', '/packages', '/contacts'):
             with self.subTest(path=path):
                 self.assertIs(resolve(path).func, index)
+
+    def test_contact_name(self):
+        for name in ('12345', '---', 'Иван\nПетров'):
+            with self.subTest(name=name):
+                response = self.client.post('/api/requests/', {**self.data, 'name': name})
+                self.assertEqual(response.status_code, 400)
+                self.assertIn('name', response.json()['errors'])
+        self.assertFalse(Inquiry.objects.exists())
+        self.data['name'] = 'Анна-Мария О’Нил'
+        self.assertEqual(self.client.post('/api/requests/', self.data).status_code, 201)
