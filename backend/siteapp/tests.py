@@ -65,3 +65,13 @@ class InquiryTests(TestCase):
         self.assertFalse(Inquiry.objects.exists())
         self.data['name'] = 'Анна-Мария О’Нил'
         self.assertEqual(self.client.post('/api/requests/', self.data).status_code, 201)
+
+    def test_submit_with_session_token(self):
+        client = Client(enforce_csrf_checks=True)
+        session = client.get('/api/session/?history=0')
+        self.assertIn('no-store', session['Cache-Control'])
+        response = client.post(
+            '/api/requests/', self.data, HTTP_X_CSRFTOKEN=session.json()['csrf']
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()['id'], Inquiry.objects.get().pk)
