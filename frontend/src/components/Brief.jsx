@@ -88,6 +88,7 @@ export default function Brief({ services, choice, setChoice }) {
             autoComplete="tel"
             required
             maxLength={24}
+            pattern={String.raw`\s*\+?(?:[ \(\)\-]*[0-9]){7,15}[ \(\)\-]*\s*`}
             title="От 7 до 15 цифр. Можно использовать пробелы, скобки и дефисы."
             placeholder="+7 900 000 00 00"
           />
